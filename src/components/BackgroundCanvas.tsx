@@ -25,8 +25,7 @@ export const BackgroundCanvas: React.FC<BackgroundCanvasProps> = ({ isDark }) =>
 
     window.addEventListener('resize', handleResize);
 
-    // Generate subtle particles
-    const particleCount = Math.min(Math.floor(width / 35), 45);
+    const particleCount = Math.min(Math.floor(width / 38), 40);
     const particles: Array<{
       x: number;
       y: number;
@@ -37,45 +36,45 @@ export const BackgroundCanvas: React.FC<BackgroundCanvasProps> = ({ isDark }) =>
       color: string;
     }> = [];
 
-    const colors = isDark 
-      ? ['#38bdf8', '#818cf8', '#a855f7', '#3b82f6']
-      : ['#0284c7', '#6366f1', '#9333ea', '#2563eb'];
+    const colors = isDark
+      ? ['#e299ab', '#c47488', '#b88aa0', '#f0beca']
+      : ['#c47488', '#d99aa9', '#b0647a', '#9e5c76'];
 
     for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        radius: Math.random() * 1.8 + 0.8,
-        alpha: Math.random() * 0.4 + 0.15,
-        color: colors[Math.floor(Math.random() * colors.length)]
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        radius: Math.random() * 1.9 + 0.9,
+        alpha: Math.random() * 0.35 + 0.14,
+        color: colors[Math.floor(Math.random() * colors.length)],
       });
     }
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Draw subtle connections between close particles
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
-          if (dist < 130) {
-            const lineAlpha = (1 - dist / 130) * (isDark ? 0.08 : 0.06);
+          if (dist < 135) {
+            const lineAlpha = (1 - dist / 135) * (isDark ? 0.09 : 0.1);
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = isDark ? `rgba(129, 140, 248, ${lineAlpha})` : `rgba(79, 70, 229, ${lineAlpha})`;
+            ctx.strokeStyle = isDark
+              ? `rgba(226, 153, 171, ${lineAlpha})`
+              : `rgba(196, 116, 136, ${lineAlpha})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
         }
       }
 
-      // Draw and update particles
       particles.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;
@@ -106,21 +105,21 @@ export const BackgroundCanvas: React.FC<BackgroundCanvasProps> = ({ isDark }) =>
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-      {/* Ambient gradient auras */}
-      <div 
-        className={`absolute -top-40 -left-40 w-96 h-96 rounded-full filter blur-[100px] opacity-25 transition-colors duration-700 ${
-          isDark ? 'bg-cyan-600/30' : 'bg-sky-400/20'
-        }`} 
+      {/* Ambient dusty pink & warm blush gradient auras */}
+      <div
+        className={`absolute -top-40 -left-40 w-[28rem] h-[28rem] rounded-full filter blur-[110px] transition-colors duration-700 ${
+          isDark ? 'bg-[#c47488]/20' : 'bg-[#ecc7d1]/55'
+        }`}
       />
-      <div 
-        className={`absolute top-1/3 -right-40 w-[30rem] h-[30rem] rounded-full filter blur-[120px] opacity-20 transition-colors duration-700 ${
-          isDark ? 'bg-indigo-600/30' : 'bg-violet-400/20'
-        }`} 
+      <div
+        className={`absolute top-1/3 -right-40 w-[30rem] h-[30rem] rounded-full filter blur-[120px] transition-colors duration-700 ${
+          isDark ? 'bg-[#8e556e]/20' : 'bg-[#f5dce2]/60'
+        }`}
       />
-      <div 
-        className={`absolute -bottom-40 left-1/4 w-[28rem] h-[28rem] rounded-full filter blur-[110px] opacity-20 transition-colors duration-700 ${
-          isDark ? 'bg-blue-600/25' : 'bg-blue-400/15'
-        }`} 
+      <div
+        className={`absolute -bottom-40 left-1/4 w-[28rem] h-[28rem] rounded-full filter blur-[120px] transition-colors duration-700 ${
+          isDark ? 'bg-[#a8596e]/15' : 'bg-[#e9c8d2]/45'
+        }`}
       />
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
     </div>

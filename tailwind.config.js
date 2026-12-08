@@ -8,16 +8,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          navy: '#0b1120',
-          dark: '#080d1a',
-          card: '#0f172a',
-          cardBorder: 'rgba(255, 255, 255, 0.08)',
-          blue: '#2563eb',
-          electric: '#38bdf8',
-          violet: '#8b5cf6',
-          indigo: '#6366f1',
-          cyan: '#06b6d4'
+        dusty: {
+          50: '#fdf8f9',
+          100: '#fbf0f3',
+          200: '#f5e0e6',
+          300: '#ecc7d1',
+          400: '#dc9fb0',
+          500: '#c47488',
+          600: '#aa596e',
+          700: '#8f4458',
+          800: '#77394a',
+          900: '#643240',
+        },
+        mauve: {
+          950: '#160f13',
+          900: '#21171d',
+          850: '#2a1d24',
+          800: '#382831',
+          700: '#4e3945',
         }
       },
       fontFamily: {
@@ -31,7 +39,7 @@ export default {
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
+          '50%': { transform: 'translateY(-8px)' },
         }
       }
     },

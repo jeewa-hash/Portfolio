@@ -1,19 +1,20 @@
 import React from 'react';
-import { 
-  ArrowRight, 
-  FileDown, 
-  Mail, 
-  Github, 
-  Linkedin, 
-  Terminal, 
-  Sparkles, 
-  CheckCircle2, 
-  Briefcase, 
+import {
+  ArrowRight,
+  FileDown,
+  Mail,
+  Github,
+  Linkedin,
+  Terminal,
+  Sparkles,
+  CheckCircle2,
+  Briefcase,
   GraduationCap,
   Layers,
-  Code
 } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
+import profilePhoto from '../assets/profile.jpg';
 
 interface HeroProps {
   isDark: boolean;
@@ -22,79 +23,142 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ isDark, onOpenCVModal }) => {
   return (
-    <section 
-      id="hero" 
+    <section
+      id="hero"
       className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
-      <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        
+      <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         {/* Left Column: Introductions & CTAs */}
-        <div className="lg:col-span-7 flex flex-col items-start text-left z-10">
-          
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7 flex flex-col items-start text-left z-10"
+        >
           {/* Availability Status Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-medium tracking-wide mb-6 backdrop-blur-sm animate-pulse-slow">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-            <span>Open for Software Engineering & Full-Stack Roles</span>
+          <div
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-medium tracking-wide mb-6 backdrop-blur-sm ${
+              isDark
+                ? 'border-[#4e8c75]/40 bg-[#4e8c75]/15 text-[#9ad6bf]'
+                : 'border-[#4e8c75]/30 bg-[#eef7f3] text-[#356c58]'
+            }`}
+          >
+            <span className="w-2 h-2 rounded-full bg-[#4e8c75] shadow-[0_0_8px_rgba(78,140,117,0.7)] animate-pulse" />
+            <span>Open for Software Engineering &amp; Full-Stack Roles</span>
           </div>
 
           {/* Name & Title */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] mb-4">
-            Hi, I'm{' '}
-            <span className="gradient-text font-black">
-              {personalInfo.name}
-            </span>
+          <h1
+            className={`text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] mb-4 ${
+              isDark ? 'text-[#faf3f5]' : 'text-[#26191f]'
+            }`}
+          >
+            Hi, I&apos;m{' '}
+            <span className="gradient-text font-black">{personalInfo.name}</span>
           </h1>
 
-          <div className="flex items-center gap-2 text-lg sm:text-xl font-semibold mb-6 text-slate-300 dark:text-slate-200">
-            <span className="text-cyan-400 font-mono text-base">&gt;</span>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 font-mono">
+          <div className="flex items-center gap-2 text-lg sm:text-xl font-semibold mb-6">
+            <span className={`font-mono text-base ${isDark ? 'text-[#e299ab]' : 'text-[#b86278]'}`}>
+              &gt;
+            </span>
+            <span
+              className={`font-mono ${
+                isDark ? 'text-[#f3bbc8]' : 'text-[#8f4458]'
+              }`}
+            >
               Software Engineer | Full-Stack Developer
             </span>
           </div>
 
-          {/* Short introduction matching the prompt requirement */}
-          <p className="text-base sm:text-lg text-slate-400 dark:text-slate-300 max-w-2xl leading-relaxed mb-8">
-            "{personalInfo.headline}"
+          {/* Short introduction */}
+          <p
+            className={`text-base sm:text-lg max-w-2xl leading-relaxed mb-8 ${
+              isDark ? 'text-[#cbb6be]' : 'text-[#5e4b53]'
+            }`}
+          >
+            &ldquo;{personalInfo.headline}&rdquo;
           </p>
 
           {/* Quick Credential Highlights */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full max-w-xl mb-9">
-            <div className={`p-3 rounded-xl border flex items-center gap-3 ${isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
-              <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400">
+            <div
+              className={`p-3 rounded-xl border flex items-center gap-3 ${
+                isDark
+                  ? 'bg-[#21171d]/80 border-[#382831]'
+                  : 'bg-white border-[#ebd6dc] shadow-sm'
+              }`}
+            >
+              <div
+                className={`p-2 rounded-lg ${
+                  isDark ? 'bg-[#c47488]/15 text-[#e299ab]' : 'bg-[#fbf0f3] text-[#b86278]'
+                }`}
+              >
                 <Briefcase className="w-4 h-4" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xs font-bold leading-tight">CBL Intern</span>
-                <span className="text-[11px] text-slate-400">Enterprise APIs</span>
+                <span className={`text-xs font-bold leading-tight ${isDark ? 'text-[#faf3f5]' : 'text-[#26191f]'}`}>
+                  CBL Intern
+                </span>
+                <span className={`text-[11px] ${isDark ? 'text-[#b89fa8]' : 'text-[#7c646d]'}`}>
+                  Enterprise APIs
+                </span>
               </div>
             </div>
 
-            <div className={`p-3 rounded-xl border flex items-center gap-3 ${isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
-              <div className="p-2 rounded-lg bg-violet-500/10 text-violet-400">
+            <div
+              className={`p-3 rounded-xl border flex items-center gap-3 ${
+                isDark
+                  ? 'bg-[#21171d]/80 border-[#382831]'
+                  : 'bg-white border-[#ebd6dc] shadow-sm'
+              }`}
+            >
+              <div
+                className={`p-2 rounded-lg ${
+                  isDark ? 'bg-[#8e5572]/25 text-[#d9a8c0]' : 'bg-[#f6ecf2] text-[#8e5572]'
+                }`}
+              >
                 <GraduationCap className="w-4 h-4" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xs font-bold leading-tight">BSc (Hons) IT</span>
-                <span className="text-[11px] text-slate-400">SLIIT SE Major</span>
+                <span className={`text-xs font-bold leading-tight ${isDark ? 'text-[#faf3f5]' : 'text-[#26191f]'}`}>
+                  BSc (Hons) IT
+                </span>
+                <span className={`text-[11px] ${isDark ? 'text-[#b89fa8]' : 'text-[#7c646d]'}`}>
+                  SLIIT SE Major
+                </span>
               </div>
             </div>
 
-            <div className={`p-3 rounded-xl border col-span-2 sm:col-span-1 flex items-center gap-3 ${isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
-              <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
+            <div
+              className={`p-3 rounded-xl border col-span-2 sm:col-span-1 flex items-center gap-3 ${
+                isDark
+                  ? 'bg-[#21171d]/80 border-[#382831]'
+                  : 'bg-white border-[#ebd6dc] shadow-sm'
+              }`}
+            >
+              <div
+                className={`p-2 rounded-lg ${
+                  isDark ? 'bg-[#c47488]/15 text-[#e299ab]' : 'bg-[#fbf0f3] text-[#b86278]'
+                }`}
+              >
                 <Sparkles className="w-4 h-4" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xs font-bold leading-tight">AI & CV</span>
-                <span className="text-[11px] text-slate-400">Multimodal Tech</span>
+                <span className={`text-xs font-bold leading-tight ${isDark ? 'text-[#faf3f5]' : 'text-[#26191f]'}`}>
+                  AI &amp; CV
+                </span>
+                <span className={`text-[11px] ${isDark ? 'text-[#b89fa8]' : 'text-[#7c646d]'}`}>
+                  Multimodal Tech
+                </span>
               </div>
             </div>
           </div>
 
           {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-4 mb-10">
+          <div className="flex flex-wrap items-center gap-3.5 mb-10">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#c47488] via-[#b86278] to-[#9b4b63] text-white shadow-lg shadow-[#c47488]/25 hover:shadow-[#c47488]/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#c47488]"
             >
               <span>View My Projects</span>
               <ArrowRight className="w-4 h-4" />
@@ -102,22 +166,22 @@ export const Hero: React.FC<HeroProps> = ({ isDark, onOpenCVModal }) => {
 
             <a
               href="#contact"
-              className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm border transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
-                isDark 
-                  ? 'border-slate-700 bg-slate-900/70 hover:bg-slate-800 text-slate-200 hover:text-white' 
-                  : 'border-slate-300 bg-white hover:bg-slate-50 text-slate-800 shadow-sm'
+              className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm border transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#c47488] ${
+                isDark
+                  ? 'border-[#382831] bg-[#21171d] hover:bg-[#2a1d24] text-[#faf3f5]'
+                  : 'border-[#e4cad1] bg-white hover:bg-[#fbf0f3] text-[#26191f] shadow-sm'
               }`}
             >
-              <Mail className="w-4 h-4 text-cyan-400" />
+              <Mail className={`w-4 h-4 ${isDark ? 'text-[#e299ab]' : 'text-[#b86278]'}`} />
               <span>Contact Me</span>
             </a>
 
             <button
               onClick={onOpenCVModal}
-              className={`inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm border transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
-                isDark 
-                  ? 'border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 text-slate-300 hover:text-cyan-300' 
-                  : 'border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700'
+              className={`inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm border transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#c47488] ${
+                isDark
+                  ? 'border-[#382831] bg-[#1b1217] hover:bg-[#2a1d24] text-[#e299ab]'
+                  : 'border-[#edd9df] bg-[#fbf0f3] hover:bg-[#f5e0e6] text-[#8f4458]'
               }`}
             >
               <FileDown className="w-4 h-4" />
@@ -126,185 +190,223 @@ export const Hero: React.FC<HeroProps> = ({ isDark, onOpenCVModal }) => {
           </div>
 
           {/* Social Links & Hub Badges */}
-          <div className="flex items-center gap-4 text-slate-400">
-            <span className="text-xs font-mono uppercase tracking-wider text-slate-500">Connect:</span>
-            
-            <a 
-              href={personalInfo.github} 
-              target="_blank" 
+          <div className="flex items-center gap-3.5">
+            <span
+              className={`text-xs font-mono uppercase tracking-wider ${
+                isDark ? 'text-[#9e848d]' : 'text-[#8a7079]'
+              }`}
+            >
+              Connect:
+            </span>
+
+            <a
+              href={personalInfo.github}
+              target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className={`p-2 rounded-lg border transition-all duration-200 ${
-                isDark 
-                  ? 'border-slate-800 bg-slate-900/50 hover:text-white hover:border-cyan-500/50 hover:bg-slate-800' 
-                  : 'border-slate-200 bg-white hover:text-slate-900 hover:border-blue-400 shadow-sm'
+              className={`p-2.5 rounded-lg border transition-all duration-200 ${
+                isDark
+                  ? 'border-[#382831] bg-[#21171d] text-[#cbb6be] hover:text-white hover:border-[#c47488]'
+                  : 'border-[#ebd6dc] bg-white text-[#5e4b53] hover:text-[#8f4458] hover:border-[#c47488] shadow-sm'
               }`}
             >
               <Github className="w-4 h-4" />
             </a>
 
-            <a 
-              href={personalInfo.dockerHub} 
-              target="_blank" 
+            <a
+              href={personalInfo.dockerHub}
+              target="_blank"
               rel="noopener noreferrer"
               aria-label="Docker Hub Profile"
-              className={`p-2 rounded-lg border transition-all duration-200 ${
-                isDark 
-                  ? 'border-slate-800 bg-slate-900/50 hover:text-white hover:border-cyan-500/50 hover:bg-slate-800' 
-                  : 'border-slate-200 bg-white hover:text-slate-900 hover:border-blue-400 shadow-sm'
+              className={`p-2.5 rounded-lg border transition-all duration-200 ${
+                isDark
+                  ? 'border-[#382831] bg-[#21171d] text-[#cbb6be] hover:text-white hover:border-[#c47488]'
+                  : 'border-[#ebd6dc] bg-white text-[#5e4b53] hover:text-[#8f4458] hover:border-[#c47488] shadow-sm'
               }`}
               title="Docker Hub: @jeewanthikumarasekara"
             >
               <Layers className="w-4 h-4" />
             </a>
 
-            <a 
-              href={personalInfo.linkedin} 
-              target="_blank" 
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className={`p-2 rounded-lg border transition-all duration-200 ${
-                isDark 
-                  ? 'border-slate-800 bg-slate-900/50 hover:text-white hover:border-cyan-500/50 hover:bg-slate-800' 
-                  : 'border-slate-200 bg-white hover:text-slate-900 hover:border-blue-400 shadow-sm'
+              className={`p-2.5 rounded-lg border transition-all duration-200 ${
+                isDark
+                  ? 'border-[#382831] bg-[#21171d] text-[#cbb6be] hover:text-white hover:border-[#c47488]'
+                  : 'border-[#ebd6dc] bg-white text-[#5e4b53] hover:text-[#8f4458] hover:border-[#c47488] shadow-sm'
               }`}
             >
               <Linkedin className="w-4 h-4" />
             </a>
 
-            <a 
-              href={`mailto:${personalInfo.email}`} 
+            <a
+              href={`mailto:${personalInfo.email}`}
               aria-label="Email Jeewanthi"
-              className={`p-2 rounded-lg border transition-all duration-200 ${
-                isDark 
-                  ? 'border-slate-800 bg-slate-900/50 hover:text-white hover:border-cyan-500/50 hover:bg-slate-800' 
-                  : 'border-slate-200 bg-white hover:text-slate-900 hover:border-blue-400 shadow-sm'
+              className={`p-2.5 rounded-lg border transition-all duration-200 ${
+                isDark
+                  ? 'border-[#382831] bg-[#21171d] text-[#cbb6be] hover:text-white hover:border-[#c47488]'
+                  : 'border-[#ebd6dc] bg-white text-[#5e4b53] hover:text-[#8f4458] hover:border-[#c47488] shadow-sm'
               }`}
             >
               <Mail className="w-4 h-4" />
             </a>
           </div>
+        </motion.div>
 
-        </div>
+        {/* Right Column: Modern Editorial Portrait Showcase */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 relative z-10 flex justify-center lg:justify-end"
+        >
+          <div className="relative w-full max-w-[390px]">
+            {/* Ambient Dusty Pink Glow Aura */}
+            <div
+              className={`absolute -inset-4 rounded-[36px] blur-2xl transition duration-700 ${
+                isDark
+                  ? 'bg-gradient-to-tr from-[#c47488]/30 via-[#9b4b63]/20 to-[#d9a8c0]/20'
+                  : 'bg-gradient-to-tr from-[#ecc7d1]/80 via-[#f5dce2]/75 to-[#e3c0ca]/70'
+              }`}
+            />
 
-        {/* Right Column: Visual Developer Terminal & Interactive Card */}
-        <div className="lg:col-span-5 relative z-10 flex justify-center">
-          
-          {/* Subtle Glow behind the card */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 via-indigo-600 to-violet-600 rounded-3xl blur-2xl opacity-20 group-hover:opacity-30 transition duration-1000"></div>
+            {/* Subtle Decorative Offset Backdrop Frame */}
+            <div
+              aria-hidden="true"
+              className={`hidden sm:block absolute -top-3 -right-3 w-full h-full rounded-[30px] border transition-colors ${
+                isDark
+                  ? 'border-[#c47488]/25 bg-[#21171d]/40'
+                  : 'border-[#e3c0ca] bg-[#fbf0f3]/70'
+              }`}
+            />
 
-          <div className={`w-full max-w-md rounded-2xl border shadow-2xl overflow-hidden transition-all duration-300 ${
-            isDark 
-              ? 'bg-[#0f172a]/90 border-slate-700/60 shadow-black/40' 
-              : 'bg-white/95 border-slate-200/90 shadow-slate-300/40'
-          }`}>
-            
-            {/* Terminal Header Bar */}
-            <div className={`px-4 py-3 border-b flex items-center justify-between ${
-              isDark ? 'bg-slate-900/90 border-slate-800' : 'bg-slate-100/90 border-slate-200'
-            }`}>
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
-                <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
-                <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
-              </div>
-              <div className="flex items-center gap-1.5 text-xs font-mono text-slate-400">
-                <Terminal className="w-3.5 h-3.5 text-cyan-400" />
-                <span>engineer.profile.ts</span>
-              </div>
-              <div className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                v1.0.0
-              </div>
-            </div>
+            {/* Main Glassmorphic Portrait Card */}
+            <div
+              className={`relative rounded-[28px] border p-3 shadow-2xl transition-all duration-300 group ${
+                isDark
+                  ? 'bg-[#21171d]/90 border-[#3d2b35] shadow-black/50'
+                  : 'bg-white/95 border-[#ebd6dc] shadow-[#c47488]/15'
+              }`}
+            >
+              {/* Image Container */}
+              <div className="relative aspect-[4/4.6] w-full rounded-[20px] overflow-hidden">
+                <img
+                  src={profilePhoto}
+                  alt="Jeewanthi Kumarasekara — Software Engineer"
+                  loading="eager"
+                  decoding="async"
+                  className="w-full h-full object-cover object-[50%_14%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
 
-            {/* Profile Avatar / Visual Banner */}
-            <div className="relative p-6 border-b border-slate-800/40">
-              <div className="flex items-center gap-4">
-                {/* Modern Avatar with Glow Ring */}
-                <div className="relative">
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 p-[2px] shadow-lg">
-                    <div className={`w-full h-full rounded-[14px] flex flex-col items-center justify-center ${isDark ? 'bg-slate-900' : 'bg-slate-50'}`}>
-                      <Code className="w-8 h-8 text-cyan-400 mb-0.5" />
-                      <span className="text-[9px] font-mono font-bold text-slate-400">JK.dev</span>
+                {/* Soft Bottom Gradient Scrim for Legible Glass Caption */}
+                <div
+                  className={`absolute inset-x-0 bottom-0 h-32 pointer-events-none ${
+                    isDark
+                      ? 'bg-gradient-to-t from-[#160f13]/90 via-[#160f13]/45 to-transparent'
+                      : 'bg-gradient-to-t from-[#26191f]/70 via-[#26191f]/25 to-transparent'
+                  }`}
+                />
+
+                {/* Top-Left Subtle Engineering Pill */}
+                <div className="absolute top-3.5 left-3.5">
+                  <div
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-medium backdrop-blur-md border shadow-sm ${
+                      isDark
+                        ? 'bg-[#160f13]/75 border-[#c47488]/35 text-[#f3bbc8]'
+                        : 'bg-white/85 border-[#ebd6dc] text-[#8f4458]'
+                    }`}
+                  >
+                    <Terminal className="w-3 h-3" />
+                    <span>@jeewa-hash</span>
+                  </div>
+                </div>
+
+                {/* Bottom Frosted Identity Strip */}
+                <div className="absolute inset-x-3.5 bottom-3.5">
+                  <div
+                    className={`px-4 py-3 rounded-2xl backdrop-blur-md border flex items-center justify-between gap-3 shadow-lg ${
+                      isDark
+                        ? 'bg-[#1b1217]/80 border-[#c47488]/30 text-[#faf3f5]'
+                        : 'bg-white/88 border-white/70 text-[#26191f]'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold truncate leading-tight">
+                        Jeewanthi Kumarasekara
+                      </p>
+                      <p
+                        className={`text-[11px] font-mono truncate mt-0.5 ${
+                          isDark ? 'text-[#e299ab]' : 'text-[#8f4458]'
+                        }`}
+                      >
+                        Full-Stack • Enterprise &amp; AI
+                      </p>
                     </div>
-                  </div>
-                  <span className="absolute -bottom-1 -right-1 p-1 rounded-full bg-emerald-500 text-white ring-4 ring-slate-900" title="Active">
-                    <CheckCircle2 className="w-3 h-3" />
-                  </span>
-                </div>
-
-                {/* Identity Summary */}
-                <div>
-                  <h3 className="font-bold text-lg text-slate-100 dark:text-slate-100">
-                    Jeewanthi Kumarasekara
-                  </h3>
-                  <p className="text-xs text-cyan-400 font-mono mt-0.5">
-                    @jeewa-hash
-                  </p>
-                  <div className="flex items-center gap-1.5 mt-2 text-xs text-slate-400">
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                    <span>BSc (Hons) IT • SLIIT</span>
+                    <span
+                      className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold ${
+                        isDark
+                          ? 'bg-[#4e8c75]/25 text-[#9ad6bf] border border-[#4e8c75]/40'
+                          : 'bg-[#eef7f3] text-[#356c58] border border-[#c4dfd4]'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-3 h-3" />
+                      <span>SLIIT SE</span>
+                    </span>
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Code Snippet / Technical Spec Card */}
-            <div className="p-5 font-mono text-xs leading-relaxed space-y-2">
-              <div className="text-slate-500">// Core Engineering Profile</div>
-              <div>
-                <span className="text-violet-400">const</span>{' '}
-                <span className="text-cyan-300">engineer</span> = &#123;
-              </div>
-              <div className="pl-4">
-                <span className="text-slate-400">name:</span>{' '}
-                <span className="text-emerald-300">'{personalInfo.name}'</span>,
-              </div>
-              <div className="pl-4">
-                <span className="text-slate-400">recentExperience:</span> &#123;
-                <div className="pl-4 text-slate-400">
-                  company: <span className="text-emerald-300">'Ceylon Biscuits Limited (CBL)'</span>,
-                </div>
-                <div className="pl-4 text-slate-400">
-                  role: <span className="text-amber-300">'Software Engineer Intern'</span>,
-                </div>
-                <div className="pl-4 text-slate-400">
-                  period: <span className="text-emerald-300">'Oct 2025 – Apr 2026'</span>
-                </div>
-                &#125;,
-              </div>
-              <div className="pl-4">
-                <span className="text-slate-400">focusAreas:</span> [
-                <span className="text-sky-300">'REST APIs'</span>,{' '}
-                <span className="text-sky-300">'React/Full-Stack'</span>,{' '}
-                <span className="text-sky-300">'AI/Vision'</span>
-                ],
-              </div>
-              <div className="pl-4">
-                <span className="text-slate-400">philosophy:</span>{' '}
-                <span className="text-amber-300">'Clean code, high reliability & user impact'</span>
-              </div>
-              <div>&#125;;</div>
-
-              <div className="pt-2 text-slate-500">// Status check</div>
-              <div className="text-emerald-400 flex items-center gap-2">
-                <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <span>Ready for interview discussions</span>
+              {/* Minimal Developer Spec Footer Strip */}
+              <div
+                className={`mt-3 px-3 py-2 rounded-xl flex items-center justify-between text-[11px] font-mono border ${
+                  isDark
+                    ? 'bg-[#160f13]/80 border-[#382831] text-[#cbb6be]'
+                    : 'bg-[#fbf2f4] border-[#f0dce2] text-[#6e5760]'
+                }`}
+              >
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#4e8c75]" />
+                  <span>CBL Intern &apos;25–&apos;26</span>
+                </span>
+                <span className={isDark ? 'text-[#e299ab]' : 'text-[#9b4b63] font-semibold'}>
+                  Colombo, LK
+                </span>
               </div>
             </div>
 
-            {/* Bottom Terminal Status Bar */}
-            <div className={`px-4 py-2.5 border-t text-[11px] font-mono flex items-center justify-between ${
-              isDark ? 'bg-slate-900/60 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-500'
-            }`}>
-              <span>Branch: <span className="text-cyan-400">main</span></span>
-              <span>Docker: <span className="text-indigo-400">jeewanthikumarasekara</span></span>
-            </div>
-
+            {/* Floating Micro-Badge (Bottom-Left Desktop Accent) */}
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+              className={`hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border shadow-lg backdrop-blur-md absolute -left-8 top-1/3 ${
+                isDark
+                  ? 'bg-[#21171d]/90 border-[#c47488]/35 text-[#faf3f5]'
+                  : 'bg-white/95 border-[#ebd6dc] text-[#26191f]'
+              }`}
+            >
+              <div
+                className={`w-8 h-8 rounded-xl flex items-center justify-center ${
+                  isDark ? 'bg-[#c47488]/20 text-[#f3bbc8]' : 'bg-[#fbf0f3] text-[#b86278]'
+                }`}
+              >
+                <Sparkles className="w-4 h-4" />
+              </div>
+              <div className="leading-tight">
+                <span className="text-[11px] font-bold block">Clean Engineering</span>
+                <span
+                  className={`text-[10px] font-mono ${
+                    isDark ? 'text-[#cbb6be]' : 'text-[#7c646d]'
+                  }`}
+                >
+                  Web • Mobile • AI
+                </span>
+              </div>
+            </motion.div>
           </div>
-
-        </div>
-
+        </motion.div>
       </div>
     </section>
   );

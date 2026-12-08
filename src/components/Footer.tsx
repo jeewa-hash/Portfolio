@@ -1,10 +1,5 @@
 import React from 'react';
-import { 
-  ArrowUp, 
-  Github, 
-  Linkedin, 
-  Layers
-} from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Layers } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 interface FooterProps {
@@ -17,34 +12,61 @@ export const Footer: React.FC<FooterProps> = ({ isDark }) => {
   };
 
   return (
-    <footer className={`py-12 px-4 sm:px-6 lg:px-8 border-t relative z-10 ${
-      isDark ? 'bg-[#060a14] border-slate-800/80' : 'bg-slate-100 border-slate-200'
-    }`}>
+    <footer
+      className={`py-12 px-4 sm:px-6 lg:px-8 border-t relative z-10 ${
+        isDark
+          ? 'bg-[#120b0f] border-[#382831]'
+          : 'bg-[#fbf2f4] border-[#ebd6dc]'
+      }`}
+    >
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        
         {/* Brand & Monogram */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-violet-600 p-[1px]">
-            <div className={`w-full h-full rounded-[7px] flex items-center justify-center ${isDark ? 'bg-slate-900' : 'bg-white'}`}>
-              <span className="font-mono font-bold text-xs text-cyan-400">JK</span>
+          <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-[#dc9fb0] to-[#9b4b63] p-[1px]">
+            <div
+              className={`w-full h-full rounded-[7px] flex items-center justify-center ${
+                isDark ? 'bg-[#160f13]' : 'bg-white'
+              }`}
+            >
+              <span
+                className={`font-mono font-bold text-xs ${
+                  isDark ? 'text-[#e299ab]' : 'text-[#9b4b63]'
+                }`}
+              >
+                JK
+              </span>
             </div>
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-bold text-slate-200 dark:text-slate-200">
+            <span
+              className={`text-sm font-bold ${
+                isDark ? 'text-[#faf3f5]' : 'text-[#26191f]'
+              }`}
+            >
               {personalInfo.name}
             </span>
-            <span className="text-[11px] text-slate-400 font-mono">
+            <span
+              className={`text-[11px] font-mono ${
+                isDark ? 'text-[#b89fa8]' : 'text-[#7c646d]'
+              }`}
+            >
               Software Engineer | Full-Stack Developer
             </span>
           </div>
         </div>
 
         {/* Center note */}
-        <div className="text-center text-xs text-slate-400 font-mono">
-          <p>
-            Clean Code • Scalable Systems • Intelligent Technologies
-          </p>
-          <p className="text-[11px] text-slate-500 mt-0.5">
+        <div
+          className={`text-center text-xs font-mono ${
+            isDark ? 'text-[#b89fa8]' : 'text-[#6e5760]'
+          }`}
+        >
+          <p>Clean Code • Scalable Systems • Intelligent Technologies</p>
+          <p
+            className={`text-[11px] mt-0.5 ${
+              isDark ? 'text-[#8e747e]' : 'text-[#8a7079]'
+            }`}
+          >
             © {new Date().getFullYear()} Jeewanthi Kumarasekara. All rights reserved.
           </p>
         </div>
@@ -56,7 +78,11 @@ export const Footer: React.FC<FooterProps> = ({ isDark }) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="p-2 rounded-lg border border-slate-800 bg-slate-900/60 text-slate-400 hover:text-white hover:border-cyan-500/40 transition-colors"
+            className={`p-2 rounded-lg border transition-colors ${
+              isDark
+                ? 'border-[#382831] bg-[#21171d] text-[#cbb6be] hover:text-white hover:border-[#c47488]'
+                : 'border-[#ebd6dc] bg-white text-[#5e4b53] hover:text-[#8f4458] hover:border-[#c47488]'
+            }`}
           >
             <Github className="w-4 h-4" />
           </a>
@@ -66,7 +92,11 @@ export const Footer: React.FC<FooterProps> = ({ isDark }) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Docker Hub"
-            className="p-2 rounded-lg border border-slate-800 bg-slate-900/60 text-slate-400 hover:text-indigo-400 hover:border-indigo-500/40 transition-colors"
+            className={`p-2 rounded-lg border transition-colors ${
+              isDark
+                ? 'border-[#382831] bg-[#21171d] text-[#cbb6be] hover:text-white hover:border-[#c47488]'
+                : 'border-[#ebd6dc] bg-white text-[#5e4b53] hover:text-[#8f4458] hover:border-[#c47488]'
+            }`}
           >
             <Layers className="w-4 h-4" />
           </a>
@@ -76,7 +106,11 @@ export const Footer: React.FC<FooterProps> = ({ isDark }) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="p-2 rounded-lg border border-slate-800 bg-slate-900/60 text-slate-400 hover:text-blue-400 hover:border-blue-500/40 transition-colors"
+            className={`p-2 rounded-lg border transition-colors ${
+              isDark
+                ? 'border-[#382831] bg-[#21171d] text-[#cbb6be] hover:text-white hover:border-[#c47488]'
+                : 'border-[#ebd6dc] bg-white text-[#5e4b53] hover:text-[#8f4458] hover:border-[#c47488]'
+            }`}
           >
             <Linkedin className="w-4 h-4" />
           </a>
@@ -84,13 +118,16 @@ export const Footer: React.FC<FooterProps> = ({ isDark }) => {
           <button
             onClick={scrollToTop}
             aria-label="Scroll back to top"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-800 bg-slate-900/80 hover:bg-slate-800 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors ml-2"
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-mono transition-colors ml-2 ${
+              isDark
+                ? 'border-[#382831] bg-[#21171d] hover:bg-[#2a1d24] text-[#f3bbc8]'
+                : 'border-[#ebd6dc] bg-white hover:bg-[#fbf0f3] text-[#8f4458]'
+            }`}
           >
             <ArrowUp className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Top</span>
           </button>
         </div>
-
       </div>
     </footer>
   );
